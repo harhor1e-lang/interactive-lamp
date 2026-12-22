@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سِراج العراق</title>
+<meta name="claude:search" content="صفحة تسجيل دخول تجريبية بمصباح يشتغل بسحب الخيط، مع أصوات وتغيير لون الضوء. Lamp login form demo with a pull cord.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10152b;--card:#1a2140;--ink:#f3f0ff;--muted:#9aa3c7;--l:#ffc46b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;min-height:100vh;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:center;padding:20px;transition:background .6s}
+body.on{background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--l) calc(var(--p)*35%),var(--bg)),var(--bg) 70%)}
+.side{display:flex;flex-direction:column;align-items:center;gap:12px}
+svg{width:240px;overflow:visible}
+.glow{opacity:0;transition:opacity .4s}
+.on .glow{opacity:var(--p)}
+#cord{cursor:grab;touch-action:none;outline:none}
+#cord:focus-visible circle{stroke:#fff;stroke-width:3}
+.hint{color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff6;cursor:pointer}
+input[type=range]{width:110px;accent-color:var(--l)}
+.card{width:min(360px,100%);background:var(--card);padding:28px;border-radius:120px 120px 20px 20px;padding-top:48px;opacity:0;transform:scale(.92);visibility:hidden;transition:.5s}
+.on .card{opacity:1;transform:none;visibility:visible;box-shadow:0 0 70px color-mix(in srgb,var(--l) 30%,transparent)}
+h1{text-align:center;font-weight:800}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;background:var(--bg);border-radius:30px;padding:4px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.tabs button{padding:8px;border-radius:30px}
+.tabs .a{background:var(--l);color:#10152b;font-weight:800}
+label{display:block;margin:12px 0 4px;color:var(--muted)}
+input.f{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:var(--bg);color:var(--ink);font:inherit}
+input.f:focus{outline:2px solid var(--l)}
+.pw{position:relative}.pw button{position:absolute;left:10px;top:11px;color:var(--l)}
+.bar{height:5px;margin-top:8px;border-radius:5px;background:var(--l);width:0;transition:.3s}
+#go{width:100%;margin-top:18px;padding:13px;border-radius:14px;background:var(--l);color:#10152b;font-weight:800;font-size:1.1rem}
+#msg{text-align:center;margin-top:12px;min-height:1.5em}
+.shake{animation:s .35s 2}@keyframes s{25%{translate:9px}75%{translate:-9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#0c1018;--card:#ffffff0a;--ink:#f4f1ea;--muted:#a7adbb}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:300;gap:24px 90px}
+h1{font-family:'El Messiri',serif;font-weight:600;font-size:1.9rem}
+.card{border-radius:28px;padding:38px 30px;border:1px solid #ffffff1c;backdrop-filter:blur(20px)}
+.on .card{box-shadow:0 30px 80px #0009,0 0 60px color-mix(in srgb,var(--l) 14%,transparent),inset 0 1px #ffffff22}
+.tabs{background:none;border-radius:0;padding:0;border-bottom:1px solid #ffffff1c}
+.tabs button{border-radius:0;color:var(--muted);border-bottom:2px solid transparent}
+.tabs .a{background:none;color:var(--ink);font-weight:600;border-color:var(--l)}
+label{font-size:.85rem}
+input.f{background:#00000040;border-color:#ffffff14;transition:border-color .2s,box-shadow .2s}
+input.f:focus{outline:0;border-color:var(--l);box-shadow:0 0 0 4px color-mix(in srgb,var(--l) 18%,transparent)}
+#go{font-weight:600;background:linear-gradient(180deg,color-mix(in srgb,var(--l),#fff 30%),var(--l));box-shadow:0 10px 26px color-mix(in srgb,var(--l) 25%,transparent);margin-top:22px}
+#go:active{translate:0 2px}
+.bar{height:2px}
+.sw{width:22px;height:22px;border-width:1px}
+.hint{font-size:.9rem}
+#bg{position:fixed;inset:0;margin:auto;width:96vmin;height:96vmin;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s;fill:none;stroke:var(--l);stroke-width:.35;stroke-dasharray:3 1.5;animation:run 6s linear infinite}
+.on #bg{opacity:.28}@keyframes run{to{stroke-dashoffset:-45}}
+#gov{width:100%}#gov path{fill:#ffffff0d;stroke:var(--l);stroke-width:.4;cursor:pointer}
+#gov path.sel{fill:var(--l)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid #ffffff30;border-radius:20px;padding:4px 12px}.chips .sel{background:var(--l);color:#10152b}
+#info a{color:var(--l)}#pic{width:100%;border-radius:14px;margin:8px 0}
+svg.map{width:88px;display:block;margin:0 auto 8px;fill:var(--l);stroke:#0c1018;stroke-width:.5}
+#guest{width:100%;margin-top:10px;padding:11px;border:1px solid #ffffff30;border-radius:14px}
+#app{width:min(480px,100%);display:grid;gap:14px}
+#app[hidden]{display:none}
+#app section{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:20px;padding:18px}
+#app h2{font:600 1.2rem 'El Messiri',serif;margin-bottom:10px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nums a{color:inherit;text-decoration:none;border:1px solid #ffffff22;border-radius:12px;padding:10px;text-align:center}
+#app .add{background:var(--l);color:#10152b;border-radius:12px;padding:8px 16px;margin-top:8px}
+#app li{margin-top:8px}
+.on svg .glow{animation:warm .7s}
+@keyframes warm{0%{opacity:0}20%{opacity:.8}32%{opacity:.1}55%{opacity:.9}65%{opacity:.45}}
+.dust{animation:float 7s linear infinite}
+@keyframes float{0%{translate:0 8px;opacity:0}50%{opacity:.7}100%{translate:7px -14px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.dust,.on svg .glow{animation:none!important}}
+*{-webkit-tap-highlight-color:transparent}
+svg,.hint{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+svg,svg:focus,#cord:focus:not(:focus-visible){outline:none}
+</style>
+</head>
+<body style="--p:.85">
+<div class="side">
+<svg viewBox="0 0 240 300" aria-label="مصباح">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--l);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--l);stop-opacity:0"/></linearGradient></defs>
+<path class="glow" d="M45 122H195L240 285H0Z" fill="url(#b)"/>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#6e5530"/><stop offset=".4" stop-color="#f1d9a4"/><stop offset="1" stop-color="#80643a"/></linearGradient>
+<radialGradient id="s" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#6b7488"/><stop offset=".35" stop-color="#2b3242"/><stop offset="1" stop-color="#0d1017"/></radialGradient>
+<ellipse cx="62" cy="288" rx="56" ry="9" fill="#000" opacity=".5"/>
+<path d="M12 276V283C12 295 112 295 112 283V276Z" fill="#0d1017"/>
+<ellipse cx="62" cy="276" rx="50" ry="9" fill="url(#s)" stroke="url(#m)"/>
+<g fill="none" stroke-linecap="round"><path d="M56 272L18 168L108 45M70 272L32 168L118 55" stroke="#3a4358" stroke-width="6"/><path d="M56 272L18 168L108 45M70 272L32 168L118 55" stroke="#8e98b0" stroke-width="1.5"/><path d="M59 245l-4 -5 12 -2 -9 -6 12 -2 -9 -6 12 -2 -9 -6 12 -2 -9 -6 8 -3" stroke="#aab2c5" stroke-width="1.5"/></g>
+<g fill="url(#m)" stroke="#3d2f18" stroke-width="1.5"><circle cx="63" cy="272" r="10"/><circle cx="25" cy="168" r="11"/><circle cx="113" cy="50" r="9"/></g>
+<circle cx="120" cy="126" r="17" fill="#8a8f9c"/><circle class="glow" cx="120" cy="126" r="17" fill="#fff6d8"/>
+<path d="M105 52H135L139 68H101Z" fill="url(#m)"/>
+<path d="M101 66H139C172 70 194 92 202 122Q120 138 38 122C46 92 68 70 101 66Z" fill="url(#s)"/>
+<path d="M38 122Q120 138 202 122" fill="none" stroke="url(#m)" stroke-width="4"/>
+<path d="M62 108C70 88 86 78 104 75" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+<path class="glow" d="M42 123Q120 138 198 123Q120 131 42 123Z" style="fill:var(--l)"/>
+<g id="cord" tabindex="0" role="button" aria-label="اسحب الخيط لتشغيل المصباح"><path id="line" d="M165 125V190" stroke="#cfd3ee" stroke-width="3"/><circle id="knob" cx="165" cy="200" r="11" style="fill:var(--l)"/></g>
+</svg>
+<p class="hint" id="hint">اضغط على المصباح أو اسحب الخيط</p>
+<div class="tools">
+<button class="sw" style="background:#ffc46b" data-c="#ffc46b" aria-label="أصفر"></button>
+<button class="sw" style="background:#6ee7d8" data-c="#6ee7d8" aria-label="تركوازي"></button>
+<button class="sw" style="background:#ff9ec4" data-c="#ff9ec4" aria-label="وردي"></button>
+<input type="range" id="dim" min="30" max="100" value="85" aria-label="شدة الضوء">
+</div>
+</div>
+<form class="card" id="form" novalidate>
+<svg class="map" viewBox="0 0 100 100" aria-label="خريطة العراق"></svg>
+<h1 id="title">هلا بيك من جديد</h1>
+<div class="tabs"><button type="button" class="a" data-m="in">دخول</button><button type="button" data-m="up">حساب جديد</button></div>
+<div id="nameBox" hidden><label for="nm">الاسم</label><input class="f" id="nm"></div>
+<label for="em">الإيميل</label><input class="f" id="em" type="email" dir="ltr">
+<label for="ps">كلمة المرور</label>
+<div class="pw"><input class="f" id="ps" type="password" dir="ltr"><button type="button" id="eye">إظهار</button></div>
+<div class="bar" id="bar"></div>
+<button id="go">دخول</button>
+<button type="button" id="guest">الدخول كضيف</button>
+<p id="msg" role="status"></p>
+</form>
+<main id="app" hidden>
+<svg class="map" viewBox="0 0 100 100" aria-label="خريطة العراق"></svg>
+<h1 id="who"></h1>
+<section><h2>سِراج العراق: ضوّي محافظتك</h2><svg id="gov" viewBox="0 0 100 100"></svg><div class="chips" id="chips"></div><div id="info" hidden><h2 id="gn"></h2><img id="pic" alt="" hidden><p><a id="real" target="_blank" rel="noopener">شوف الصور الحقيقية للمعلم</a></p><label for="up">أو ضيف صورتك للمعلم</label><input type="file" id="up" accept="image/*"></div></section>
+<section><h2>أرقام الطوارئ</h2><div class="nums"><a href="tel:911">الطوارئ الموحد 911</a><a href="tel:104">الشرطة 104</a><a href="tel:115">الدفاع المدني 115</a><a href="tel:122">الإسعاف 122</a></div></section>
+<section><h2>حاسبة المولدة</h2><label for="amp">عدد الأمبيرات</label><input class="f" id="amp" type="number" min="0"><label for="pr">سعر الأمبير (دينار)</label><input class="f" id="pr" type="number" min="0"><p id="sum" style="margin-top:10px"></p></section>
+<section data-k="help"><h2>مساعدة الجيران</h2><input class="f" aria-label="طلب مساعدة" placeholder="مثلاً: أحتاج كهربائي بالحي"><button class="add">أضف الطلب</button><ul></ul></section>
+<section data-k="todo"><h2>مهام اليوم</h2><input class="f" aria-label="مهمة" placeholder="شنو عندك اليوم؟"><button class="add">أضف المهمة</button><ul></ul></section>
+<p class="hint">نسخة تجريبية: كلشي ينحفظ على جهازك فقط.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@amcharts/amcharts4-geodata@4.1.27/iraqLow.js"></script>
+<script>
+const $=i=>document.getElementById(i),B=document.body;
+let ac,up=false,startY=null,pull=0;
+function beep(f,d=.15){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function draw(y){pull=y;$('line').setAttribute('d','M165 125V'+(190+y));$('knob').setAttribute('cy',200+y)}
+function toggle(){const on=B.classList.toggle('on');beep(on?520:220);if(on)setTimeout(()=>beep(780),80);$('hint').textContent=on?'اضغط مرة ثانية حتى تطفيه':'اضغط على المصباح أو اسحب الخيط'}
+const c=$('cord');
+const L=c.ownerSVGElement;L.style.touchAction='none';L.style.cursor='pointer';
+L.onpointerdown=e=>{startY=e.clientY;L.setPointerCapture(e.pointerId)};
+L.onpointermove=e=>{if(startY!==null)draw(Math.max(0,Math.min(50,e.clientY-startY)))};
+L.onpointerup=()=>{if(startY===null)return;const tap=pull<4;if(tap||pull>20)toggle();startY=null;if(tap){draw(35);setTimeout(()=>draw(0),180)}else draw(0)};
+L.onpointercancel=()=>{startY=null;draw(0)};
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{B.style.setProperty('--l',s.dataset.c);beep(660,.08)});
+$('dim').oninput=e=>B.style.setProperty('--p',e.target.value/100);
+document.querySelectorAll('[data-m]').forEach(t=>t.onclick=()=>{up=t.dataset.m==='up';document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('a',x===t));$('nameBox').hidden=!up;$('title').textContent=up?'خلّينا نتعرف عليك':'هلا بيك من جديد';$('go').textContent=up?'إنشاء الحساب':'دخول';$('msg').textContent='';beep(440,.08)});
+$('eye').onclick=()=>{const p=$('ps'),h=p.type==='password';p.type=h?'text':'password';$('eye').textContent=h?'إخفاء':'إظهار'};
+$('ps').oninput=e=>{const v=e.target.value,s=(v.length>=8)+/\d/.test(v)+/[^a-z0-9]/i.test(v)+(v.length>=12);$('bar').style.width=(up?s*25:0)+'%'};
+$('form').onsubmit=e=>{e.preventDefault();const f=$('form'),bad=up&&!$('nm').value.trim()?'اكتب اسمك':!/^\S+@\S+\.\S+$/.test($('em').value)?'اكتب إيميل صحيح، مثل name@mail.com':$('ps').value.length<8?'كلمة المرور لازم 8 أحرف على الأقل':'';
+f.classList.remove('shake');void f.offsetWidth;
+if(bad){f.classList.add('shake');beep(130,.3)}else{beep(660);setTimeout(()=>beep(990,.3),130)}
+$('msg').textContent=bad;if(!bad)enter(up?$('nm').value:$('em').value.split('@')[0])};
+function enter(n){document.querySelector('.side').style.display='none';$('form').style.display='none';$('app').hidden=false;B.classList.add('on');$('who').textContent='هلا بيك '+n;scrollTo(0,0)}
+$('guest').onclick=()=>enter('يا ضيفنا');
+$('amp').oninput=$('pr').oninput=()=>{$('sum').textContent='المبلغ الشهري: '+($('amp').value*$('pr').value).toLocaleString('en')+' دينار'};
+document.querySelectorAll('[data-k]').forEach(s=>{const k=s.dataset.k,i=s.querySelector('input'),u=s.querySelector('ul');let a=[];try{a=JSON.parse(localStorage.getItem(k))||[]}catch(e){}
+const show=()=>{u.replaceChildren(...a.map((x,n)=>{const l=document.createElement('li'),d=document.createElement('button');l.textContent=x+' ';d.textContent='✕';d.setAttribute('aria-label','حذف');d.onclick=()=>{a.splice(n,1);save()};l.append(d);return l}))},save=()=>{try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}show()};
+s.querySelector('.add').onclick=()=>{if(i.value.trim()){a.push(i.value.trim());i.value='';save()}};show()});
+const G='AN:الأنبار:نواعير حديثة|AR:أربيل:قلعة أربيل|BA:البصرة:شط العرب|BB:بابل:آثار بابل|BG:بغداد:نصب الشهيد|DA:دهوك:العمادية|DI:ديالى:خان بني سعد|DQ:ذي قار:زقورة أور|KA:كربلاء:مرقد الإمام الحسين|MA:ميسان:أهوار ميسان|MU:المثنى:آثار الوركاء|NA:النجف:مرقد الإمام علي|NI:نينوى:منارة الحدباء|QA:القادسية:مدينة نفر الأثرية|SD:صلاح الدين:ملوية سامراء|SU:السليمانية:متحف أمنه سوره كه|KI:كركوك:قلعة كركوك|WA:واسط:آثار مدينة واسط'.split('|').map(s=>s.split(':'));
+let cur;
+function pick(c){const g=G.find(x=>x[0]===c);if(!g)return;cur=c;$('info').hidden=false;$('gn').textContent=g[1]+': '+g[2];$('real').href='https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(g[2]);let p;try{p=localStorage.getItem('pic'+c)}catch(e){}$('pic').hidden=!p;if(p)$('pic').src=p;$('pic').alt=g[2];document.querySelectorAll('[data-c-g]').forEach(e=>e.classList.toggle('sel',e.dataset.cG===c));beep(600,.1)}
+G.forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g[1];b.dataset.cG=g[0];b.onclick=()=>pick(g[0]);$('chips').append(b)});
+$('up').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,700/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.8);$('pic').src=u;$('pic').hidden=false;try{localStorage.setItem('pic'+cur,u)}catch(x){}URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
+const md=window.am4geodata_iraqLow;
+if(md){const R=f=>f.geometry.type==='Polygon'?f.geometry.coordinates:f.geometry.coordinates.flat(),all=md.features.flatMap(R).flat(),k=Math.cos(33*Math.PI/180),X=all.map(p=>p[0]*k),Y=all.map(p=>-p[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,z=100/Math.max(w,h);
+B.insertAdjacentHTML('afterbegin','<svg id="bg" viewBox="0 0 100 100" aria-hidden="true"></svg>');
+md.features.forEach(f=>{const d=R(f).map(r=>'M'+r.map(p=>((p[0]*k-x0)*z+(100-w*z)/2).toFixed(1)+','+((-p[1]-y0)*z+(100-h*z)/2).toFixed(1)).join('L')+'Z').join('');
+let c=String(f.properties.id||f.id).split('-').pop();if(c==='TS')c='KI';
+const a=document.createElementNS('http://www.w3.org/2000/svg','path');a.setAttribute('d',d);$('bg').append(a);const q=a.cloneNode();q.dataset.cG=c;q.onclick=()=>pick(c);$('gov').append(q)})}else $('gov').remove();
+const gd=window.am4geodata_iraqLow;
+if(gd){const rings=gd.features.flatMap(f=>f.geometry.type==='Polygon'?f.geometry.coordinates:f.geometry.coordinates.flat()),all=rings.flat(),k=Math.cos(33*Math.PI/180),X=all.map(p=>p[0]*k),Y=all.map(p=>-p[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,z=100/Math.max(w,h);
+const d=rings.map(r=>'M'+r.map(p=>((p[0]*k-x0)*z+(100-w*z)/2).toFixed(1)+','+((-p[1]-y0)*z+(100-h*z)/2).toFixed(1)).join('L')+'Z').join('');
+document.querySelectorAll('.map').forEach(m=>m.innerHTML=`<path d="${d}"/>`)}
+const q=s=>L.querySelector(s),head=document.createElementNS(L.namespaceURI,'g');
+L.insertBefore(head,q('circle[r="17"]'));while(head.nextSibling)head.appendChild(head.nextSibling);head.prepend(q('path.glow'));
+const rods=q('g[fill="none"]').children,joints=q('g[fill="url(#m)"]').children,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+rods[2].setAttribute('stroke-width',9);rods[2].setAttribute('stroke-dasharray','1.5 2.5');
+let t=0,v=0,r=16,time=0;
+function move(){time+=.025;const on=B.classList.contains('on'),typing=on&&document.activeElement.classList.contains('f');
+v=(v+((on?1:0)-t)*.06)*.84;t=calm?+on:t+v;
+r+=((on?(typing?11:0):16)-r)*.08;
+const br=calm?0:Math.sin(time)*(on?2:.6),hx=88+25*t+br*.5,hy=108-58*t+br,bx=63,by=272;
+const dx=hx-bx,dy=hy-by,d=Math.hypot(dx,dy),a=(111*111-147*147+d*d)/(2*d),k=Math.sqrt(Math.max(0,111*111-a*a)),ux=dx/d,uy=dy/d,ex=bx+a*ux+k*uy,ey=by+a*uy-k*ux;
+const rod=`M${bx-7} ${by}L${ex-7} ${ey}L${hx-5} ${hy-5}M${bx+7} ${by}L${ex+7} ${ey}L${hx+5} ${hy+5}`;
+rods[0].setAttribute('d',rod);rods[1].setAttribute('d',rod);
+rods[2].setAttribute('d',`M${bx-4} ${by-22}L${bx+(ex-bx)*.65+4} ${by+(ey-by)*.65}`);
+[[bx,by],[ex,ey],[hx,hy]].forEach((p,i)=>{for(const n of [joints[i],screws[i]]){n.setAttribute('cx',p[0]);n.setAttribute('cy',p[1])}});
+head.setAttribute('transform',`translate(${hx-113} ${hy-50}) rotate(${r} 113 50)`);
+requestAnimationFrame(move)}
+const add=(p,html,first)=>p.insertAdjacentHTML(first?'afterbegin':'beforeend',html);
+add(q('defs'),'<radialGradient id="h"><stop offset="0" style="stop-color:#fff6d8;stop-opacity:.9"/><stop offset=".3" style="stop-color:var(--l);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--l);stop-opacity:0"/></radialGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d27"/><stop offset="1" stop-color="#24170f"/></linearGradient>');
+q('defs').insertAdjacentHTML('afterend','<rect x="-30" y="290" width="300" height="14" rx="4" fill="url(#w)"/><ellipse class="glow" cx="135" cy="291" rx="125" ry="14" fill="url(#h)"/><path d="M14 284C-18 284 -8 297 -46 297" fill="none" stroke="#07090d" stroke-width="4" stroke-linecap="round"/>');
+let dust='';for(let i=0;i<22;i++){const y=145+Math.random()*125;dust+=`<circle class="dust" cx="${120+(Math.random()-.5)*(y-60)}" cy="${y}" r="${.6+Math.random()}" fill="#fff4d0" style="animation-delay:-${Math.random()*7}s"/>`}
+add(head,`<circle class="glow" cx="120" cy="134" r="58" fill="url(#h)" pointer-events="none"/><path class="glow" d="M111 133q3 -9 6 0t6 0t6 0" fill="none" stroke="#ff9d2e" stroke-width="1.8"/><path d="M108 76h24M106 82h28M108 88h24" stroke="#05070a" stroke-width="2.5" stroke-linecap="round"/><g class="glow" pointer-events="none">${dust}</g>`);
+const screws=[0,1,2].map(()=>{add(q('g[fill="url(#m)"]'),'<circle r="3.5" fill="#3d2f18"/>');return q('g[fill="url(#m)"]').lastChild});
+move();
+</script>
+</body>
+</html>
