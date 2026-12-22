@@ -1,15 +1,233 @@
-const room=document.getElementById("room"),scene=document.getElementById("lampScene"),lamp=document.getElementById("lamp"),upper=document.getElementById("upperArm"),lower=document.getElementById("lowerArm"),shade=document.getElementById("shadePivot"),line=document.getElementById("cordLine"),handle=document.getElementById("cordHandle"),target=document.getElementById("pullTarget"),state=document.getElementById("lampState"),hint=document.getElementById("pullHint"),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let on=true,drag=false,start=0,pointer=null,sway=0;
-function sound(power){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(power?740:490,c.currentTime);o.frequency.exponentialRampToValueAtTime(power?410:275,c.currentTime+.055);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.04,c.currentTime+.004);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.075);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08);o.onended=()=>c.close()}catch(e){}}
-function swayCord(){if(sway)cancelAnimationFrame(sway);const begin=performance.now();function tick(now){const p=Math.min(1,(now-begin)/650),x=Math.sin(p*Math.PI*5)*8*(1-p);handle.setAttribute("transform",`translate(${x} 0) rotate(${x*.4} 442 370)`);line.setAttribute("transform",`translate(${x*.45} 0)`);if(p<1)sway=requestAnimationFrame(tick);else{handle.removeAttribute("transform");line.removeAttribute("transform");sway=0}}sway=requestAnimationFrame(tick)}
-function power(next){on=next;scene.classList.toggle("off",!on);room.classList.toggle("off",!on);state.textContent=on?"THE LIGHT IS ON":"THE LIGHT IS OFF";hint.innerHTML=on?"◉ &nbsp; PULL THE CORD TO TURN <b>OFF</b> &nbsp; ↓":"◉ &nbsp; PULL THE CORD TO TURN <b>ON</b> &nbsp; ↓";target.setAttribute("aria-label",on?"Pull the cord to turn the light off":"Pull the cord to turn the light on");sound(on);if(!reduced)swayCord()}
-const touchTarget=document.getElementById("cordTouch");
-function down(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();drag=true;start=e.clientY;pointer=e.pointerId;scene.classList.add("pulling");try{lamp.setPointerCapture(e.pointerId)}catch(err){}}
-function move(e){if(!drag||e.pointerId!==pointer)return;const d=Math.max(0,Math.min(66,e.clientY-start));line.setAttribute("transform",`translate(0 ${d})`);handle.setAttribute("transform",`translate(0 ${d})`)}
-function up(e){if(!drag||e.pointerId!==pointer)return;const d=e.clientY-start;drag=false;pointer=null;scene.classList.remove("pulling");line.removeAttribute("transform");handle.removeAttribute("transform");if(e.type==="pointerup"&&d>16)power(!on)}
-[target,touchTarget].forEach(el=>{el.addEventListener("pointerdown",down);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();power(!on)}})});
-lamp.addEventListener("pointermove",move);lamp.addEventListener("pointerup",up);lamp.addEventListener("pointercancel",up);
-scene.addEventListener("pointermove",e=>{if(reduced||drag||e.pointerType==="touch")return;const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lamp.style.transform=`rotateY(${x*7}deg) rotateX(${-y*4}deg)`;upper.style.transform=`rotate(${x*3-y*1.5}deg)`;lower.style.transform=`rotate(${x*1.5+y}deg)`;shade.style.transform=`rotate(${x*3}deg)`});scene.addEventListener("pointerleave",()=>{lamp.style.transform="";upper.style.transform="";lower.style.transform="";shade.style.transform=""});
-const card=document.querySelector(".card"),login=document.getElementById("loginTab"),signup=document.getElementById("signupTab"),title=document.getElementById("title"),kicker=document.getElementById("kicker"),subtitle=document.getElementById("subtitle"),submit=document.getElementById("submitText"),message=document.getElementById("message"),password=document.getElementById("password"),confirm=document.getElementById("confirm");let mode="login";
-function setMode(next){mode=next;const create=next==="signup";card.classList.toggle("signup",create);login.classList.toggle("active",!create);signup.classList.toggle("active",create);title.innerHTML=create?'Create account<span>.</span>':'Sign in<span>.</span>';kicker.textContent=create?"A FRESH PAGE, JUST FOR YOU":"GOOD TO HAVE YOU BACK";subtitle.textContent=create?"A little space to make your own.":"A familiar place, just where you left it.";submit.textContent=create?"Create account":"Sign in";password.autocomplete=create?"new-password":"current-password";confirm.required=create;confirm.value="";message.textContent=""}
-login.addEventListener("click",()=>setMode("login"));signup.addEventListener("click",()=>setMode("signup"));document.getElementById("reveal").addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";confirm.type=show?"text":"password";document.getElementById("reveal").setAttribute("aria-label",show?"Hide password":"Show password")});document.getElementById("forgot").addEventListener("click",()=>message.textContent="Password recovery will be available once account services are connected.");
-document.getElementById("accountForm").addEventListener("submit",e=>{e.preventDefault();message.textContent="";if(mode==="signup"&&password.value!==confirm.value){message.textContent="Those passwords do not match. Try again.";confirm.focus();return}if(password.value.length<8){message.textContent="Please use a password with at least 8 characters.";password.focus();return}message.textContent="Front-end preview — connect an authentication service to enable real accounts."});document.querySelectorAll("[data-provider]").forEach(b=>b.addEventListener("click",()=>message.textContent=b.dataset.provider+" sign-in needs an authentication provider."));
+(() => {
+  "use strict";
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const room = $("#room");
+  const scene = $("#lampScene");
+  const lamp = $("#lamp");
+  const cordGroup = $("#cordGroup");
+  const cordLine = $("#cordLine");
+  const cordHandle = $("#cordHandle");
+  const pullTarget = $("#pullTarget");
+  const cordTouch = $("#cordTouch");
+  const lampState = $("#lampState");
+  const pullHint = $("#pullHint");
+  const card = $(".card");
+  const form = $("#accountForm");
+  const message = $("#message");
+  const password = $("#password");
+  const confirmPassword = $("#confirm");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!room || !scene || !lamp || !cordGroup || !cordLine || !cordHandle) return;
+
+  let isOn = true;
+  let pointerId = null;
+  let startY = 0;
+  let currentPull = 0;
+  let audioContext = null;
+  let ambientFrame = 0;
+  let isDragging = false;
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  function playSwitchSound(turningOn) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioContext) audioContext = new AudioContextClass();
+      if (audioContext.state === "suspended") audioContext.resume();
+
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(turningOn ? 520 : 390, now);
+      oscillator.frequency.exponentialRampToValueAtTime(turningOn ? 780 : 245, now + 0.035);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.12);
+      oscillator.onended = () => oscillator.disconnect();
+    } catch (error) {
+      // Audio is optional; the lamp interaction must work even if audio is blocked.
+    }
+  }
+
+  function animateCordReturn() {
+    cordLine.style.transition = "transform 420ms cubic-bezier(.18,.78,.2,1)";
+    cordHandle.style.transition = "transform 420ms cubic-bezier(.18,.78,.2,1)";
+    cordLine.setAttribute("transform", "translate(0 0)");
+    cordHandle.setAttribute("transform", "translate(0 0)");
+    window.setTimeout(() => {
+      cordLine.removeAttribute("transform");
+      cordHandle.removeAttribute("transform");
+      cordLine.style.transition = "";
+      cordHandle.style.transition = "";
+    }, 440);
+  }
+
+  function setPower(nextState) {
+    if (isOn === nextState) return;
+    isOn = nextState;
+    scene.classList.toggle("off", !isOn);
+    room.classList.toggle("off", !isOn);
+    lampState.textContent = isOn ? "THE LIGHT IS ON" : "THE LIGHT IS OFF";
+    pullHint.innerHTML = isOn
+      ? 'TAP OR PULL THE CORD TO TURN <b>OFF</b> &nbsp; ↓'
+      : 'TAP OR PULL THE CORD TO TURN <b>ON</b> &nbsp; ↓';
+    pullTarget.setAttribute("aria-label", isOn ? "Pull the cord to turn the light off" : "Pull the cord to turn the light on");
+    cordTouch.setAttribute("aria-label", isOn ? "Tap or pull to turn the light off" : "Tap or pull to turn the light on");
+    playSwitchSound(isOn);
+  }
+
+  function beginPull(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (pointerId !== null) return;
+    event.preventDefault();
+    pointerId = event.pointerId;
+    startY = event.clientY;
+    currentPull = 0;
+    isDragging = false;
+    cordGroup.classList.add("is-grabbed");
+    scene.classList.add("pulling");
+    try {
+      cordGroup.setPointerCapture(event.pointerId);
+    } catch (error) {
+      // Pointer capture is not available in a few embedded browsers.
+    }
+  }
+
+  function movePull(event) {
+    if (pointerId !== event.pointerId) return;
+    const delta = clamp(event.clientY - startY, 0, 76);
+    currentPull = delta;
+    if (delta > 3) isDragging = true;
+    cordLine.setAttribute("transform", `translate(0 ${delta})`);
+    cordHandle.setAttribute("transform", `translate(0 ${delta})`);
+  }
+
+  function endPull(event) {
+    if (pointerId !== event.pointerId) return;
+    const distance = currentPull;
+    const wasDragging = isDragging;
+    pointerId = null;
+    currentPull = 0;
+    isDragging = false;
+    scene.classList.remove("pulling");
+    cordGroup.classList.remove("is-grabbed");
+
+    if (event.type === "pointerup") {
+      // A deliberate downward pull toggles the lamp; a short tap on the knob does too.
+      if (distance >= 14 || (!wasDragging && distance < 8)) setPower(!isOn);
+    }
+    animateCordReturn();
+  }
+
+  cordGroup.addEventListener("pointerdown", beginPull);
+  cordGroup.addEventListener("pointermove", movePull);
+  cordGroup.addEventListener("pointerup", endPull);
+  cordGroup.addEventListener("pointercancel", endPull);
+  cordGroup.addEventListener("lostpointercapture", () => {
+    if (pointerId !== null) {
+      pointerId = null;
+      scene.classList.remove("pulling");
+      cordGroup.classList.remove("is-grabbed");
+      animateCordReturn();
+    }
+  });
+
+  [pullTarget, cordTouch].forEach((element) => {
+    element.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setPower(!isOn);
+      }
+    });
+  });
+
+  // A restrained parallax makes the lamp feel dimensional without fighting touch input.
+  scene.addEventListener("pointermove", (event) => {
+    if (reducedMotion || pointerId !== null || event.pointerType === "touch") return;
+    const bounds = scene.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    lamp.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 3}deg)`;
+  });
+  scene.addEventListener("pointerleave", () => {
+    lamp.style.transform = "";
+  });
+
+  // Sign-in / sign-up presentation. Real accounts need a configured auth service.
+  const loginTab = $("#loginTab");
+  const signupTab = $("#signupTab");
+  const title = $("#title");
+  const kicker = $("#kicker");
+  const subtitle = $("#subtitle");
+  const submitText = $("#submitText");
+  const forgot = $("#forgot");
+  const reveal = $("#reveal");
+  let mode = "login";
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const creating = mode === "signup";
+    card.classList.toggle("signup", creating);
+    loginTab.classList.toggle("active", !creating);
+    signupTab.classList.toggle("active", creating);
+    title.innerHTML = creating ? 'Create account<span>.</span>' : 'Sign in<span>.</span>';
+    kicker.textContent = creating ? "A FRESH PAGE, JUST FOR YOU" : "GOOD TO HAVE YOU BACK";
+    subtitle.textContent = creating ? "A little space to make your own." : "A familiar place, just where you left it.";
+    submitText.textContent = creating ? "Create account" : "Sign in";
+    password.autocomplete = creating ? "new-password" : "current-password";
+    confirmPassword.required = creating;
+    confirmPassword.value = "";
+    message.textContent = "";
+  }
+
+  loginTab.addEventListener("click", () => setMode("login"));
+  signupTab.addEventListener("click", () => setMode("signup"));
+
+  reveal.addEventListener("click", () => {
+    const show = password.type === "password";
+    password.type = show ? "text" : "password";
+    confirmPassword.type = show ? "text" : "password";
+    reveal.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+
+  forgot.addEventListener("click", () => {
+    message.textContent = "Password recovery will be available when account services are connected.";
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    message.textContent = "";
+    if (!form.reportValidity()) return;
+    if (mode === "signup" && password.value !== confirmPassword.value) {
+      message.textContent = "Those passwords do not match. Please try again.";
+      confirmPassword.focus();
+      return;
+    }
+    if (password.value.length < 8) {
+      message.textContent = "Please use a password with at least 8 characters.";
+      password.focus();
+      return;
+    }
+    message.textContent = "Preview mode: connect an authentication service to create and access real accounts.";
+  });
+
+  document.querySelectorAll("[data-provider]").forEach((button) => {
+    button.addEventListener("click", () => {
+      message.textContent = `${button.dataset.provider} sign-in needs an authentication provider.`;
+    });
+  });
+
+  // Start with the lamp visibly on and keep the accessible labels in sync.
+  scene.classList.remove("off");
+  room.classList.remove("off");
+  lampState.textContent = "THE LIGHT IS ON";
+  pullHint.innerHTML = 'TAP OR PULL THE CORD TO TURN <b>OFF</b> &nbsp; ↓';
+})();
