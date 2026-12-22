@@ -95,7 +95,7 @@
     cordGroup.classList.add("is-grabbed");
     scene.classList.add("pulling");
     try {
-      cordGroup.setPointerCapture(event.pointerId);
+      lamp.setPointerCapture(event.pointerId);
     } catch (error) {
       // Pointer capture is not available in a few embedded browsers.
     }
@@ -128,10 +128,10 @@
   }
 
   cordGroup.addEventListener("pointerdown", beginPull);
-  cordGroup.addEventListener("pointermove", movePull);
-  cordGroup.addEventListener("pointerup", endPull);
-  cordGroup.addEventListener("pointercancel", endPull);
-  cordGroup.addEventListener("lostpointercapture", () => {
+  lamp.addEventListener("pointermove", movePull);
+  lamp.addEventListener("pointerup", endPull);
+  lamp.addEventListener("pointercancel", endPull);
+  lamp.addEventListener("lostpointercapture", () => {
     if (pointerId !== null) {
       pointerId = null;
       scene.classList.remove("pulling");
