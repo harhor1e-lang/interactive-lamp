@@ -84,3 +84,80 @@ document.querySelectorAll(".socials button").forEach(button=>{
     formMessage.textContent = "Social sign-in can be connected when authentication is added.";
   });
 });
+
+// Pulling the hanging cord toggles the lamp's power.
+const lampArea = document.getElementById("lampArea");
+const pullCord = document.getElementById("pullCord");
+let lampIsOn = true;
+let pullStartY = null;
+let isPulling = false;
+
+function setLampPower(isOn){
+  lampIsOn = isOn;
+  lampArea.classList.toggle("is-off",!isOn);
+  scene.classList.toggle("lamp-off",!isOn);
+  scene.classList.toggle("lamp-on",isOn);
+  pullCord.setAttribute("aria-label",isOn
+    ? "Pull the cord to switch the lamp off"
+    : "Pull the cord to switch the lamp on");
+  if(isOn) playSwitchClick(880); else playSwitchClick(520);
+}
+
+function playSwitchClick(frequency){
+  try{
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContext) return;
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency,audio.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency*.55,audio.currentTime+.035);
+    gain.gain.setValueAtTime(.0001,audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.004);
+    gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.055);
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime+.06);
+    oscillator.onended=()=>audio.close();
+  }catch(error){}
+}
+
+function beginPull(event){
+  if(event.button !== undefined && event.button !== 0) return;
+  event.preventDefault();
+  isPulling=true;
+  pullStartY=event.clientY;
+  lampArea.classList.add("is-pulling");
+  pullCord.setPointerCapture?.(event.pointerId);
+}
+function movePull(event){
+  if(!isPulling) return;
+  const distance=Math.max(0,Math.min(42,event.clientY-pullStartY));
+  const line=pullCord.querySelector(".cord-line");
+  const handle=pullCord.querySelector(".cord-handle");
+  line.style.height=(68+distance)+"px";
+  handle.style.top=(62+distance)+"px";
+}
+function endPull(event){
+  if(!isPulling) return;
+  const distance=event.clientY-pullStartY;
+  isPulling=false;
+  pullStartY=null;
+  lampArea.classList.remove("is-pulling");
+  pullCord.querySelector(".cord-line").style.height="";
+  pullCord.querySelector(".cord-handle").style.top="";
+  if(distance>18) setLampPower(!lampIsOn);
+}
+pullCord.addEventListener("pointerdown",beginPull);
+pullCord.addEventListener("pointermove",movePull);
+pullCord.addEventListener("pointerup",endPull);
+pullCord.addEventListener("pointercancel",endPull);
+pullCord.addEventListener("click",event=>event.preventDefault());
+pullCord.addEventListener("keydown",event=>{
+  if(event.key==="Enter" || event.key===" "){
+    event.preventDefault();
+    setLampPower(!lampIsOn);
+  }
+});
