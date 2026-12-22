@@ -38,3 +38,21 @@ footer{display:flex;justify-content:space-between;color:rgba(205,205,184,.35);fo
 @media(max-width:760px){.scene{padding:22px 20px 18px;min-height:100svh}.stage{grid-template-columns:1fr;gap:8px;padding:20px 0 34px;max-width:440px}.lamp-area{height:275px;order:0;transform:scale(.78);margin:-25px 0 -20px}.lamp{transform:rotateY(var(--lamp-y)) rotateX(var(--lamp-x)) scale(.88)}.light-pool{top:45%;width:330px}.auth-card{order:1;max-width:390px;padding:25px 24px 20px}.intro{margin-top:17px}.tabs{margin-top:21px}footer{font-size:7px}.brand{font-size:9px}}
 @media(max-width:390px){.lamp-area{height:240px;transform:scale(.7);margin:-35px 0 -28px}.auth-card{padding:22px 19px 18px}.intro h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Physical pull-cord switch */
+.pull-cord{position:absolute;z-index:8;left:45px;top:55px;width:28px;height:91px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;transform-origin:50% 0;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45))}
+.pull-cord:active{cursor:grabbing}
+.cord-line{position:absolute;left:13px;top:0;width:2px;height:68px;border-radius:2px;background:linear-gradient(90deg,#8d7954,#e2c58c 48%,#665438);transform-origin:top center;transition:height .16s ease}
+.cord-handle{position:absolute;left:7px;top:62px;width:14px;height:20px;border-radius:45% 45% 50% 50%;background:linear-gradient(100deg,#71512a,#e4bd72 42%,#8d632e 75%,#49351f);border:1px solid rgba(255,221,151,.55);box-shadow:inset 1px 1px 2px rgba(255,255,255,.35),0 3px 5px rgba(0,0,0,.4);transition:top .16s ease}
+.pull-cord:focus-visible{outline:2px solid #f4c36d;outline-offset:4px;border-radius:12px}
+.lamp-area.is-off .bulb{opacity:.13;box-shadow:none;background:#6f6b5b;transition:opacity .35s,box-shadow .35s}
+.lamp-area.is-off .light-pool{opacity:0}
+.lamp-area.is-off .shade-rim{background:linear-gradient(180deg,#7b6748,#403725)}
+.lamp-area.is-off .lamp-caption i{background:#777b6d;box-shadow:none}
+.scene.lamp-off{background:radial-gradient(ellipse at 48% 44%,#292c22 0%,#1d211a 28%,#141813 62%,#10130f 100%);transition:background .5s}
+.scene.lamp-on{transition:background .5s}
+.lamp-area.is-pulling .pull-cord .cord-line{height:86px}
+.lamp-area.is-pulling .pull-cord .cord-handle{top:80px}
+@media(max-width:760px){.pull-cord{left:45px;top:55px}}
+@media(prefers-reduced-motion:reduce){.pull-cord,.cord-line,.cord-handle,.bulb,.light-pool,.scene{transition:none!important}}
