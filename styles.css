@@ -3,3 +3,14 @@
 @media(max-width:680px){.room{padding:17px 18px 15px}.stage{width:min(430px,100%);grid-template-columns:1fr;gap:0;padding:12px 0 24px}.lamp-scene{height:295px;margin:-2px 0 -4px}.lamp-scene svg{height:310px;width:310px}.halo{width:310px;height:245px}.beam{width:270px;height:180px}.lamp-state{top:9px}.pull-hint{bottom:19px;font-size:7px}.scene-foot{display:none}.card{max-width:390px;padding:23px 22px 18px}.intro{margin-top:17px}.intro h1{font-size:34px}.tabs{margin-top:22px}.bottom{font-size:6px;letter-spacing:.1em}.bottom span:nth-child(2){display:none}header{font-size:7px}}
 @media(max-width:380px){.room{padding-left:14px;padding-right:14px}.lamp-scene{height:265px}.lamp-scene svg{height:285px;width:285px}.card{padding:20px 18px 16px}.intro h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Final interaction polish: clear warm light response and tactile cord affordance */
+#cordGroup,#pullTarget,#cordTouch{touch-action:none;-webkit-tap-highlight-color:transparent}
+#cordGroup{cursor:grab}
+#cordGroup.is-grabbed{cursor:grabbing}
+#cordHandle{filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.lamp-scene:not(.off) #bulbGlow{opacity:1;transition:opacity .35s ease,filter .35s ease;filter:drop-shadow(0 0 16px rgba(255,213,135,.8))}
+.lamp-scene.off #bulbGlow{opacity:0;transition:opacity .28s ease}
+.lamp-scene:not(.off) .beam{opacity:1}
+.lamp-scene.off .beam{opacity:0}
+.lamp-scene.pulling #cordHandle{filter:drop-shadow(0 5px 8px rgba(0,0,0,.65))}
+@media(max-width:680px){.lamp-scene svg{touch-action:pan-y}#cordGroup{touch-action:none}}
