@@ -89,6 +89,13 @@ svg,svg:focus,#cord:focus:not(:focus-visible){outline:none}
 .side>svg #knob{fill:url(#m)!important}
 @media(max-width:600px){.side>svg{width:min(285px,72vw)}.side{gap:8px}}
 
+
+/* Photorealistic real-time 3D lamp layer; original controls remain active underneath */
+.side{position:relative}
+.side>svg{opacity:0;pointer-events:auto;position:relative;z-index:2}
+#lamp3d{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:min(310px,78vw);height:auto;aspect-ratio:240/300;pointer-events:none;filter:drop-shadow(0 22px 24px #0009)}
+@media(max-width:600px){#lamp3d{width:min(285px,72vw)}}
+
 </style>
 </head>
 <body style="--p:.85">
@@ -216,6 +223,73 @@ let dust='';for(let i=0;i<22;i++){const y=145+Math.random()*125;dust+=`<circle c
 add(head,`<circle class="glow" cx="120" cy="134" r="58" fill="url(#h)" pointer-events="none"/><path class="glow" d="M111 133q3 -9 6 0t6 0t6 0" fill="none" stroke="#ff9d2e" stroke-width="1.8"/><path d="M108 76h24M106 82h28M108 88h24" stroke="#05070a" stroke-width="2.5" stroke-linecap="round"/><g class="glow" pointer-events="none">${dust}</g>`);
 const screws=[0,1,2].map(()=>{add(q('g[fill="url(#m)"]'),'<circle r="3.5" fill="#3d2f18"/>');return q('g[fill="url(#m)"]').lastChild});
 move();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const side=document.querySelector('.side'),svg=side?.querySelector(':scope > svg');
+if(side&&svg){
+ const canvas=document.createElement('canvas');canvas.id='lamp3d';side.insertBefore(canvas,svg);
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(310,387,false);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ const scene=new THREE.Scene();
+ const camera=new THREE.OrthographicCamera(-1.22,1.22,1.525,-1.525,.1,30);camera.position.set(4,3.1,6);camera.lookAt(0,-.05,0);
+ scene.add(new THREE.HemisphereLight(0xcbd8f2,0x17120d,1.25));
+ const key=new THREE.DirectionalLight(0xffe1b0,2.2);key.position.set(-3,5,4);scene.add(key);
+ const fill=new THREE.DirectionalLight(0x9bb7df,.65);fill.position.set(3,2,-4);scene.add(fill);
+ const gold=new THREE.MeshStandardMaterial({color:0xb18a4e,metalness:.88,roughness:.23});
+ const black=new THREE.MeshStandardMaterial({color:0x11151b,metalness:.78,roughness:.24});
+ const edge=new THREE.MeshStandardMaterial({color:0x343b45,metalness:.86,roughness:.2});
+ const rubber=new THREE.MeshStandardMaterial({color:0x090b0e,metalness:.12,roughness:.65});
+ const group=new THREE.Group();scene.add(group);
+ function cyl(a,b,r1,r2,mat,rad=48){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,b,rad),mat);m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
+ function link(p1,p2,r,mat){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),d=b.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),32),mat);m.position.copy(a.add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;group.add(m);return m}
+ function ball(p,r,mat){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat);m.position.set(...p);m.castShadow=true;group.add(m);return m}
+ // Weighted circular base with machined brass trim
+ const base=cyl([0,-1.39,0],.12,.57,.57,black);base.position.y=-1.43;
+ const baseTop=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.025,64),gold);baseTop.position.y=-1.355;group.add(baseTop);
+ const foot=new THREE.Mesh(new THREE.CylinderGeometry(.47,.52,.055,64),rubber);foot.position.y=-1.52;group.add(foot);
+ // articulated double support arms and pivot caps
+ link([-.27,-1.34,0],[-.72,-.02,0],.055,edge);
+ link([-.15,-1.34,.035],[-.60,-.02,.035],.026,gold);
+ link([-.72,-.02,0],[.30,.82,0],.052,edge);
+ link([-.60,-.02,.035],[.42,.82,.035],.024,gold);
+ ball([-.68,-.02,0],.105,gold);ball([.36,.82,0],.095,gold);
+ ball([-.68,-.02,.055],.055,black);ball([.36,.82,.055],.05,black);
+ // shade, spun metal shell, rolled rim and inner reflector
+ const shadeMat=new THREE.MeshStandardMaterial({color:0x171c24,metalness:.82,roughness:.2,side:THREE.DoubleSide});
+ const profile=[new THREE.Vector2(.13,0),new THREE.Vector2(.19,.025),new THREE.Vector2(.42,.10),new THREE.Vector2(.59,.38),new THREE.Vector2(.62,.43),new THREE.Vector2(.60,.46),new THREE.Vector2(.55,.43),new THREE.Vector2(.37,.18),new THREE.Vector2(.13,.15)];
+ const shade=new THREE.Mesh(new THREE.LatheGeometry(profile,96),shadeMat);shade.position.set(.42,.78,0);shade.rotation.z=-.12;shade.castShadow=true;group.add(shade);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.605,.025,12,96),gold);rim.rotation.x=Math.PI/2;rim.position.set(.42,.78,0);group.add(rim);
+ const socket=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.19,40),gold);socket.position.set(.40,1.20,0);group.add(socket);
+ const bulbMat=new THREE.MeshStandardMaterial({color:0xfff0cf,emissive:0xffc56c,emissiveIntensity:.0,roughness:.16});
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.105,32,24),bulbMat);bulb.position.set(.40,1.08,0);group.add(bulb);
+ // Pull cord with weighted brass end
+ const cordMat=new THREE.MeshStandardMaterial({color:0xc7cbd1,metalness:.35,roughness:.48});
+ const cordCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.82,.79,.04),new THREE.Vector3(.86,.45,.04),new THREE.Vector3(.88,.12,.04),new THREE.Vector3(.88,-.02,.04)]);
+ const cord=new THREE.Mesh(new THREE.TubeGeometry(cordCurve,32,.009,8,false),cordMat);group.add(cord);
+ const pull=ball([.88,-.08,.04],.055,gold);
+ const pullTip=ball([.88,-.14,.04],.025,black);
+ // Warm light beam starts at the actual bulb aperture
+ const beamMat=new THREE.MeshBasicMaterial({color:0xffc56c,transparent:true,opacity:.0,depthWrite:false,side:THREE.DoubleSide});
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.12,.78,1.9,48,1,true),beamMat);beam.position.set(.40,-.02,0);beam.rotation.z=Math.PI;group.add(beam);
+ const spot=new THREE.SpotLight(0xffc56c,0,7,Math.PI/5,.55,1.4);spot.position.set(.4,1.02,0);spot.target.position.set(.2,-1.4,0);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);scene.add(spot,spot.target);
+ const pool=new THREE.Mesh(new THREE.CircleGeometry(.83,64),new THREE.MeshBasicMaterial({color:0xffb95b,transparent:true,opacity:0,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.set(.25,-1.365,0);scene.add(pool);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x151922,roughness:.9,metalness:.05}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.56;floor.receiveShadow=true;scene.add(floor);
+ key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ let target=0,level=.85,hue='#ffc46b';
+ const color=new THREE.Color(hue);
+ const observer=new MutationObserver(()=>{target=document.body.classList.contains('on')?1:0});observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ const dim=document.getElementById('dim');dim?.addEventListener('input',e=>level=Number(e.target.value)/100);
+ document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{hue=b.dataset.c;color.set(hue);spot.color.copy(color);beamMat.color.copy(color);pool.material.color.copy(color);bulbMat.emissive.set(hue)}));
+ function resize(){const w=Math.min(310,side.clientWidth||310),h=w*300/240;renderer.setSize(w,h,false);canvas.style.width=w+'px';canvas.style.height=h+'px'}
+ new ResizeObserver(resize).observe(side);resize();
+ let power=0;
+ function frame(){requestAnimationFrame(frame);power+=(target-power)*.085;spot.intensity=power*level*85;beamMat.opacity=power*level*.16;pool.material.opacity=power*level*.24;bulbMat.emissiveIntensity=power*2.2;renderer.render(scene,camera)}
+ frame();
+}
 </script>
 </body>
 </html>
