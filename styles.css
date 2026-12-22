@@ -14,3 +14,19 @@
 .lamp-scene.off .beam{opacity:0}
 .lamp-scene.pulling #cordHandle{filter:drop-shadow(0 5px 8px rgba(0,0,0,.65))}
 @media(max-width:680px){.lamp-scene svg{touch-action:pan-y}#cordGroup{touch-action:none}}
+
+/* Photographic product stage */
+.lamp-scene{height:580px;overflow:visible}
+.lamp-scene .lamp-product{position:relative;width:min(510px,100%);height:540px;display:block;filter:drop-shadow(0 24px 24px rgba(0,0,0,.22));transform-style:preserve-3d}
+.lamp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.lamp-scene .halo{top:48%;left:48%;width:390px;height:360px;background:radial-gradient(ellipse,rgba(245,188,104,.22),rgba(225,157,65,.07) 45%,transparent 73%)}
+.lamp-scene .beam{position:absolute;z-index:2;left:30.5%;top:51%;width:44%;height:38%;transform:none;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,214,143,.45),rgba(255,196,106,.16) 55%,rgba(255,191,97,.02));filter:blur(13px);opacity:.9;pointer-events:none}
+.lamp-scene.off .beam{opacity:0}
+.cord-group{position:absolute;z-index:5;left:30.5%;top:43%;width:100px;height:220px;transform:translateX(-50%);touch-action:none;cursor:grab}
+.cord-line{position:absolute;left:50%;top:0;width:2px;height:145px;background:linear-gradient(90deg,#5b3b19,#e9c47b 45%,#795323);transform-origin:top center;box-shadow:1px 0 2px #0006}
+.cord-handle{position:absolute;left:calc(50% - 7px);top:139px;width:15px;height:40px;border-radius:8px 8px 10px 10px;background:linear-gradient(90deg,#69451d,#f2d28a 35%,#a87532 70%,#f0cf86);box-shadow:2px 4px 7px #0006}
+#pullTarget,#cordTouch{position:absolute;left:0;top:112px;width:100px;height:90px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none}
+#cordTouch{top:132px;height:60px}
+.cord-group.is-grabbed{cursor:grabbing}
+.lamp-state,.pull-hint{z-index:7}
+@media(max-width:680px){.lamp-scene{height:295px}.lamp-scene .lamp-product{width:310px;height:300px}.lamp-scene .beam{top:48%;height:38%;left:30%;width:45%}.cord-group{top:40%;width:74px;height:155px}.cord-line{height:102px}.cord-handle{top:97px;height:29px;width:12px;left:calc(50% - 6px)}#pullTarget,#cordTouch{width:74px;height:65px;top:82px}#cordTouch{top:95px;height:50px}}
