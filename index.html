@@ -76,6 +76,19 @@ svg.map{width:88px;display:block;margin:0 auto 8px;fill:var(--l);stroke:#0c1018;
 *{-webkit-tap-highlight-color:transparent}
 svg,.hint{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 svg,svg:focus,#cord:focus:not(:focus-visible){outline:none}
+
+/* Lamp refinement: richer metal, glass and grounded studio lighting */
+.side>svg{width:min(310px,78vw);filter:drop-shadow(0 22px 24px #0009);overflow:visible}
+.side>svg #cord{filter:drop-shadow(0 2px 3px #000b)}
+.side>svg #knob{stroke:#e8c98d;stroke-width:1.4}
+.side>svg .glow{filter:drop-shadow(0 0 12px var(--l))}
+.side>svg path[fill="url(#s)"]{filter:drop-shadow(0 3px 5px #0009)}
+.side>svg ellipse[fill="url(#s)"]{filter:drop-shadow(0 5px 5px #0009)}
+.side>svg g[fill="none"] path{stroke-linecap:round;stroke-linejoin:round}
+.side>svg #line{stroke:#d9d4c8;stroke-width:2.2;filter:drop-shadow(0 1px 2px #000)}
+.side>svg #knob{fill:url(#m)!important}
+@media(max-width:600px){.side>svg{width:min(285px,72vw)}.side{gap:8px}}
+
 </style>
 </head>
 <body style="--p:.85">
@@ -96,6 +109,13 @@ svg,svg:focus,#cord:focus:not(:focus-visible){outline:none}
 <path d="M38 122Q120 138 202 122" fill="none" stroke="url(#m)" stroke-width="4"/>
 <path d="M62 108C70 88 86 78 104 75" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
 <path class="glow" d="M42 123Q120 138 198 123Q120 131 42 123Z" style="fill:var(--l)"/>
+<!-- Fine product details: inner reflector, bulb glass and pivot hardware -->
+<path d="M48 119Q120 132 192 119" fill="none" stroke="#fff4d6" stroke-opacity=".34" stroke-width="1.2"/>
+<path d="M83 91Q120 79 157 91" fill="none" stroke="#d6dce8" stroke-opacity=".16" stroke-width="2"/>
+<ellipse cx="120" cy="126" rx="12" ry="4.2" fill="#fff1c9" opacity=".82"/>
+<ellipse class="glow" cx="120" cy="127" rx="24" ry="9" fill="var(--l)" opacity=".2"/>
+<circle cx="113" cy="50" r="2.2" fill="#e7d5ae"/><circle cx="25" cy="168" r="2.2" fill="#e7d5ae"/>
+
 <g id="cord" tabindex="0" role="button" aria-label="اسحب الخيط لتشغيل المصباح"><path id="line" d="M165 125V190" stroke="#cfd3ee" stroke-width="3"/><circle id="knob" cx="165" cy="200" r="11" style="fill:var(--l)"/></g>
 </svg>
 <p class="hint" id="hint">اضغط على المصباح أو اسحب الخيط</p>
