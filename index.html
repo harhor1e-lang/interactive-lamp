@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="A beautifully animated interactive lamp sign-in experience.">
+  <title>Your Space — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="brand"><span class="brand-mark">Y</span><span>YOUR SPACE</span></header>
+
+    <section class="stage" aria-label="Sign in to Your Space">
+      <div class="lamp-area" id="lampArea">
+        <div class="light-pool"></div>
+        <div class="lamp" id="lamp" aria-label="Interactive articulated desk lamp">
+          <div class="lamp-head-group" id="lampHead">
+            <div class="shade">
+              <div class="shade-top"></div>
+              <div class="shade-rim"></div>
+              <div class="bulb"></div>
+            </div>
+            <div class="neck-joint"></div>
+          </div>
+          <div class="upper-arm" id="upperArm"><span class="arm-pin"></span></div>
+          <div class="lower-arm" id="lowerArm"><span class="arm-pin"></span></div>
+          <div class="base-joint"></div>
+          <div class="lamp-base"><span></span></div>
+        </div>
+        <div class="lamp-caption"><i></i> A LITTLE LIGHT GOES A LONG WAY</div>
+      </div>
+
+      <section class="auth-card">
+        <div class="card-topline"><span>YOUR SPACE</span><span class="status-dot"></span></div>
+        <div class="intro">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1 id="formTitle">Sign In</h1>
+          <p class="subtitle" id="formSubtitle">Enter your details to continue your journey.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" id="signInTab" role="tab" aria-selected="true" type="button">Sign In</button>
+          <button class="tab" id="signUpTab" role="tab" aria-selected="false" type="button">Sign Up</button>
+          <span class="tab-line" id="tabLine"></span>
+        </div>
+        <form id="authForm">
+          <label class="field-label" for="email">Username or Email</label>
+          <div class="field"><span class="field-icon">✧</span><input id="email" name="email" type="text" placeholder="Enter username or email" autocomplete="username" required></div>
+
+          <label class="field-label password-label" for="password">Password <button class="forgot" id="forgotBtn" type="button">Forgot?</button></label>
+          <div class="field"><span class="field-icon">⌑</span><input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="show-password" id="showPassword" type="button" aria-label="Show password">◉</button></div>
+
+          <div class="field-label confirm-label" id="confirmLabel">Confirm Password</div>
+          <div class="field confirm-field" id="confirmField"><span class="field-icon">⌑</span><input id="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password"></div>
+
+          <label class="remember"><input type="checkbox" id="remember" checked><span class="checkmark"></span><span>Remember me</span></label>
+          <button class="submit-button" type="submit"><span id="submitText">Sign In</span><span class="button-arrow">↗</span></button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+        <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
+        <div class="socials" aria-label="Other sign in options">
+          <button type="button" aria-label="Continue with Google" title="Google">G</button>
+          <button type="button" aria-label="Continue with GitHub" title="GitHub">⌘</button>
+          <button type="button" aria-label="Continue with Apple" title="Apple">●</button>
+        </div>
+        <p class="secure-note"><span>✦</span> YOUR SPACE. YOUR MOMENT.</p>
+      </section>
+    </section>
+    <footer><span>© 2026 YOUR SPACE</span><span>MADE FOR QUIET MOMENTS</span></footer>
+  </main>
+</body>
+</html>
