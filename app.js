@@ -60,11 +60,11 @@
   function animateCordReturn() {
     cordLine.style.transition = "transform 420ms cubic-bezier(.18,.78,.2,1)";
     cordHandle.style.transition = "transform 420ms cubic-bezier(.18,.78,.2,1)";
-    cordLine.setAttribute("transform", "translate(0 0)");
-    cordHandle.setAttribute("transform", "translate(0 0)");
+    cordLine.style.transform = "translateY(0)";
+    cordHandle.style.transform = "translateY(0)";
     window.setTimeout(() => {
-      cordLine.removeAttribute("transform");
-      cordHandle.removeAttribute("transform");
+      cordLine.style.transform = "";
+      cordHandle.style.transform = "";
       cordLine.style.transition = "";
       cordHandle.style.transition = "";
     }, 440);
@@ -102,8 +102,8 @@
     const delta = clamp(event.clientY - startY, 0, 92);
     currentPull = delta;
     if (delta > 3) isDragging = true;
-    cordLine.setAttribute("transform", `translate(0 ${delta})`);
-    cordHandle.setAttribute("transform", `translate(0 ${delta})`);
+    cordLine.style.transform = `translateY(${delta}px)`;
+    cordHandle.style.transform = `translateY(${delta}px)`
   }
 
   function endPull(event) {
