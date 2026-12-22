@@ -1,163 +1,48 @@
-const scene = document.getElementById("scene");
-const lamp = document.getElementById("lamp");
-const head = document.getElementById("lampHead");
-const upperArm = document.getElementById("upperArm");
-const lowerArm = document.getElementById("lowerArm");
-const card = document.querySelector(".auth-card");
-const signInTab = document.getElementById("signInTab");
-const signUpTab = document.getElementById("signUpTab");
-const tabLine = document.getElementById("tabLine");
-const formTitle = document.getElementById("formTitle");
-const formSubtitle = document.getElementById("formSubtitle");
-const submitText = document.getElementById("submitText");
-const formMessage = document.getElementById("formMessage");
-const password = document.getElementById("password");
-const confirmPassword = document.getElementById("confirmPassword");
-let mode = "signin";
-let pointer = {x:0,y:0};
+const world=document.getElementById("world");
+const scene=document.getElementById("lampScene");
+const lamp=document.getElementById("lamp");
+const shade=document.getElementById("lampShade");
+const upper=document.getElementById("upperArm");
+const lower=document.getElementById("lowerArm");
+const cordButton=document.getElementById("pullSwitch");
+const statusText=document.getElementById("lampStatus");
+const instruction=document.getElementById("lampInstruction");
+let lightOn=true,dragging=false,startY=0,pointerId=null;
 
-function moveLamp(event){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const rect = scene.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - .5;
-  const y = (event.clientY - rect.top) / rect.height - .5;
-  pointer = {x,y};
-  lamp.style.setProperty("--lamp-y", (x*9).toFixed(2)+"deg");
-  lamp.style.setProperty("--lamp-x", (-y*7).toFixed(2)+"deg");
-  head.style.transform = `rotate(${-11+x*10}deg)`;
-  upperArm.style.transform = `rotate(${24+x*8-y*4}deg)`;
-  lowerArm.style.transform = `rotate(${-13+x*5+y*4}deg)`;
+function lampPointer(e){
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||dragging)return;
+ const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ lamp.style.setProperty("--tiltY",(x*8).toFixed(2)+"deg");
+ lamp.style.setProperty("--tiltX",(-y*5).toFixed(2)+"deg");
+ shade.style.transform=`rotate(${-13+x*9}deg)`;
+ upper.style.transform=`rotate(${25+x*7-y*3}deg)`;
+ lower.style.transform=`rotate(${-13+x*4+y*3}deg)`;
 }
-scene.addEventListener("pointermove", moveLamp, {passive:true});
-scene.addEventListener("pointerleave",()=>{
-  lamp.style.setProperty("--lamp-y","0deg");
-  lamp.style.setProperty("--lamp-x","0deg");
-  head.style.transform="rotate(-11deg)";
-  upperArm.style.transform="rotate(24deg)";
-  lowerArm.style.transform="rotate(-13deg)";
-});
+scene.addEventListener("pointermove",lampPointer,{passive:true});
+scene.addEventListener("pointerleave",()=>{lamp.style.setProperty("--tiltY","0deg");lamp.style.setProperty("--tiltX","0deg");shade.style.transform="rotate(-13deg)";upper.style.transform="rotate(25deg)";lower.style.transform="rotate(-13deg)"});
 
-function setMode(next){
-  mode = next;
-  const signup = mode === "signup";
-  card.classList.toggle("is-signup",signup);
-  signInTab.classList.toggle("active",!signup);
-  signUpTab.classList.toggle("active",signup);
-  signInTab.setAttribute("aria-selected",String(!signup));
-  signUpTab.setAttribute("aria-selected",String(signup));
-  tabLine.style.transform = signup ? "translateX(67px)" : "translateX(0)";
-  formTitle.textContent = signup ? "Sign Up" : "Sign In";
-  formSubtitle.textContent = signup ? "Create an account and make this space yours." : "Enter your details to continue your journey.";
-  submitText.textContent = signup ? "Create Account" : "Sign In";
-  password.autocomplete = signup ? "new-password" : "current-password";
-  confirmPassword.required = signup;
-  confirmPassword.value = "";
-  formMessage.textContent = "";
+function clickSound(on){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(on?760:470,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(on?430:260,ctx.currentTime+.045);gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.004);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.065);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.07);osc.onended=()=>ctx.close()}catch(e){}
 }
-signInTab.addEventListener("click",()=>setMode("signin"));
-signUpTab.addEventListener("click",()=>setMode("signup"));
-
-document.getElementById("showPassword").addEventListener("click",()=>{
-  const visible = password.type === "password";
-  password.type = visible ? "text" : "password";
-  confirmPassword.type = visible ? "text" : "password";
-  document.getElementById("showPassword").setAttribute("aria-label",visible?"Hide password":"Show password");
-});
-
-document.getElementById("forgotBtn").addEventListener("click",()=>{
-  formMessage.textContent = "Password recovery will be available when authentication is connected.";
-});
-
-document.getElementById("authForm").addEventListener("submit",event=>{
-  event.preventDefault();
-  formMessage.textContent = "";
-  if(mode === "signup" && password.value !== confirmPassword.value){
-    formMessage.textContent = "Passwords do not match. Please check and try again.";
-    confirmPassword.focus();
-    return;
-  }
-  formMessage.textContent = "The visual prototype is ready. Connect an authentication service to enable accounts.";
-});
-
-document.querySelectorAll(".socials button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    formMessage.textContent = "Social sign-in can be connected when authentication is added.";
-  });
-});
-
-// Pulling the hanging cord toggles the lamp's power.
-const lampArea = document.getElementById("lampArea");
-const pullCord = document.getElementById("pullCord");
-let lampIsOn = true;
-let pullStartY = null;
-let isPulling = false;
-
-function setLampPower(isOn){
-  lampIsOn = isOn;
-  lampArea.classList.toggle("is-off",!isOn);
-  scene.classList.toggle("lamp-off",!isOn);
-  scene.classList.toggle("lamp-on",isOn);
-  pullCord.setAttribute("aria-label",isOn
-    ? "Pull the cord to switch the lamp off"
-    : "Pull the cord to switch the lamp on");
-  if(isOn) playSwitchClick(880); else playSwitchClick(520);
+function setLight(on){
+ lightOn=on;scene.classList.toggle("off",!on);world.classList.toggle("is-off",!on);
+ statusText.textContent=on?"LIGHT IS ON":"LIGHT IS OFF";
+ instruction.innerHTML=on?'<span class="instruction-dot"></span><span>PULL THE CORD TO TURN <b>OFF</b></span><span class="instruction-key">↧</span>':'<span class="instruction-dot"></span><span>PULL THE CORD TO TURN <b>ON</b></span><span class="instruction-key">↧</span>';
+ cordButton.setAttribute("aria-label",on?"Pull the hanging cord to switch the lamp off":"Pull the hanging cord to switch the lamp on");
+ clickSound(on);
 }
+function pullStart(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();dragging=true;startY=e.clientY;pointerId=e.pointerId;scene.classList.add("pulling");cordButton.setPointerCapture?.(e.pointerId)}
+function pullMove(e){if(!dragging||e.pointerId!==pointerId)return;const d=Math.max(0,Math.min(48,e.clientY-startY));cordButton.querySelector(".cord").style.height=(87+d)+"px";cordButton.querySelector(".cord-tip").style.top=(82+d)+"px"}
+function pullEnd(e){if(!dragging)return;const d=e.clientY-startY;dragging=false;pointerId=null;scene.classList.remove("pulling");cordButton.querySelector(".cord").style.height="";cordButton.querySelector(".cord-tip").style.top="";if(d>17)setLight(!lightOn)}
+cordButton.addEventListener("pointerdown",pullStart);cordButton.addEventListener("pointermove",pullMove);cordButton.addEventListener("pointerup",pullEnd);cordButton.addEventListener("pointercancel",pullEnd);
+cordButton.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setLight(!lightOn)}});
 
-function playSwitchClick(frequency){
-  try{
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if(!AudioContext) return;
-    const audio = new AudioContext();
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(frequency,audio.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency*.55,audio.currentTime+.035);
-    gain.gain.setValueAtTime(.0001,audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.004);
-    gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.055);
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-    oscillator.start();
-    oscillator.stop(audio.currentTime+.06);
-    oscillator.onended=()=>audio.close();
-  }catch(error){}
-}
-
-function beginPull(event){
-  if(event.button !== undefined && event.button !== 0) return;
-  event.preventDefault();
-  isPulling=true;
-  pullStartY=event.clientY;
-  lampArea.classList.add("is-pulling");
-  pullCord.setPointerCapture?.(event.pointerId);
-}
-function movePull(event){
-  if(!isPulling) return;
-  const distance=Math.max(0,Math.min(42,event.clientY-pullStartY));
-  const line=pullCord.querySelector(".cord-line");
-  const handle=pullCord.querySelector(".cord-handle");
-  line.style.height=(68+distance)+"px";
-  handle.style.top=(62+distance)+"px";
-}
-function endPull(event){
-  if(!isPulling) return;
-  const distance=event.clientY-pullStartY;
-  isPulling=false;
-  pullStartY=null;
-  lampArea.classList.remove("is-pulling");
-  pullCord.querySelector(".cord-line").style.height="";
-  pullCord.querySelector(".cord-handle").style.top="";
-  if(distance>18) setLampPower(!lampIsOn);
-}
-pullCord.addEventListener("pointerdown",beginPull);
-pullCord.addEventListener("pointermove",movePull);
-pullCord.addEventListener("pointerup",endPull);
-pullCord.addEventListener("pointercancel",endPull);
-pullCord.addEventListener("click",event=>event.preventDefault());
-pullCord.addEventListener("keydown",event=>{
-  if(event.key==="Enter" || event.key===" "){
-    event.preventDefault();
-    setLampPower(!lampIsOn);
-  }
-});
+const loginTab=document.getElementById("loginTab"),registerTab=document.getElementById("registerTab"),panel=document.querySelector(".auth-panel");
+const heading=document.getElementById("heading"),overline=document.getElementById("overline"),description=document.getElementById("description"),submit=document.getElementById("submitLabel"),feedback=document.getElementById("feedback"),password=document.getElementById("password"),confirm=document.getElementById("confirmPassword");
+let mode="login";
+function setMode(next){mode=next;const signup=next==="register";panel.classList.toggle("register",signup);loginTab.classList.toggle("selected",!signup);registerTab.classList.toggle("selected",signup);loginTab.setAttribute("aria-selected",String(!signup));registerTab.setAttribute("aria-selected",String(signup));heading.textContent=signup?"Create your space.":"Welcome back.";overline.textContent=signup?"A NEW PLACE TO BEGIN":"A PLACE TO RETURN TO";description.textContent=signup?"Set up your account and make this space yours.":"Sign in to pick up right where you left off.";submit.textContent=signup?"Create Account":"Sign In";password.autocomplete=signup?"new-password":"current-password";confirm.required=signup;confirm.value="";feedback.textContent=""}
+loginTab.addEventListener("click",()=>setMode("login"));registerTab.addEventListener("click",()=>setMode("register"));
+document.getElementById("reveal").addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";confirm.type=show?"text":"password";document.getElementById("reveal").setAttribute("aria-label",show?"Hide password":"Show password")});
+document.getElementById("forgot").addEventListener("click",()=>feedback.textContent="Password recovery will be available when account services are connected.");
+document.getElementById("accountForm").addEventListener("submit",e=>{e.preventDefault();feedback.textContent="";if(mode==="register"&&password.value!==confirm.value){feedback.textContent="Passwords do not match. Please try again.";confirm.focus();return}feedback.textContent="This is a front-end preview. Connect authentication to enable real accounts."});
+document.querySelectorAll(".providers button").forEach(b=>b.addEventListener("click",()=>feedback.textContent="Social sign-in can be enabled when authentication is connected."));
