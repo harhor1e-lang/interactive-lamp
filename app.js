@@ -94,16 +94,12 @@
     isDragging = false;
     cordGroup.classList.add("is-grabbed");
     scene.classList.add("pulling");
-    try {
-      lamp.setPointerCapture(event.pointerId);
-    } catch (error) {
-      // Pointer capture is not available in a few embedded browsers.
-    }
   }
 
   function movePull(event) {
     if (pointerId !== event.pointerId) return;
-    const delta = clamp(event.clientY - startY, 0, 76);
+    event.preventDefault();
+    const delta = clamp(event.clientY - startY, 0, 92);
     currentPull = delta;
     if (delta > 3) isDragging = true;
     cordLine.setAttribute("transform", `translate(0 ${delta})`);
@@ -122,23 +118,16 @@
 
     if (event.type === "pointerup") {
       // A deliberate downward pull toggles the lamp; a short tap on the knob does too.
-      if (distance >= 14 || (!wasDragging && distance < 8)) setPower(!isOn);
+      if (distance >= 10 || (!wasDragging && distance < 8)) setPower(!isOn);
     }
     animateCordReturn();
   }
 
   cordGroup.addEventListener("pointerdown", beginPull);
-  lamp.addEventListener("pointermove", movePull);
-  lamp.addEventListener("pointerup", endPull);
-  lamp.addEventListener("pointercancel", endPull);
-  lamp.addEventListener("lostpointercapture", () => {
-    if (pointerId !== null) {
-      pointerId = null;
-      scene.classList.remove("pulling");
-      cordGroup.classList.remove("is-grabbed");
-      animateCordReturn();
-    }
-  });
+  // Listen on the window so the gesture completes even if the finger leaves the tiny SVG knob.
+  window.addEventListener("pointermove", movePull, { passive: false });
+  window.addEventListener("pointerup", endPull);
+  window.addEventListener("pointercancel", endPull);
 
   [pullTarget, cordTouch].forEach((element) => {
     element.addEventListener("keydown", (event) => {
