@@ -1,80 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11130f">
-  <meta name="description" content="A beautifully animated interactive lamp sign-in experience.">
-  <title>Your Space — Sign In</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11130f"><meta name="description" content="Your Space — a warm place to begin.">
+<title>Your Space — Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <main class="scene" id="scene">
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <header class="brand"><span class="brand-mark">Y</span><span>YOUR SPACE</span></header>
-
-    <section class="stage" aria-label="Sign in to Your Space">
-      <div class="lamp-area" id="lampArea">
-        <div class="light-pool"></div>
-        <div class="lamp" id="lamp" aria-label="Interactive articulated desk lamp">
-          <div class="lamp-head-group" id="lampHead">
-            <div class="shade">
-              <div class="shade-top"></div>
-              <div class="shade-rim"></div>
-              <div class="bulb"></div>
-            </div>
-            <div class="neck-joint"></div>
-            <button class="pull-cord" id="pullCord" type="button" aria-label="Pull the cord to switch the lamp off"><span class="cord-line"></span><span class="cord-handle"></span></button>
-          </div>
-          <div class="upper-arm" id="upperArm"><span class="arm-pin"></span></div>
-          <div class="lower-arm" id="lowerArm"><span class="arm-pin"></span></div>
-          <div class="base-joint"></div>
-          <div class="lamp-base"><span></span></div>
+<main class="world" id="world">
+  <div class="grain"></div><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar"><a class="wordmark" href="#" aria-label="Your Space home"><span class="mark">Y</span><span>YOUR SPACE</span></a><span class="top-note">A QUIETER KIND OF DIGITAL SPACE</span></header>
+  <section class="layout">
+    <div class="lamp-scene" id="lampScene">
+      <div class="wall-glow"></div><div class="floor-glow"></div>
+      <div class="lamp" id="lamp" aria-label="Interactive desk lamp">
+        <div class="lamp-shade" id="lampShade">
+          <div class="shade-dome"></div><div class="shade-inner"></div><div class="shade-rim"></div>
+          <div class="bulb-holder"><div class="bulb" id="bulb"></div></div>
+          <div class="head-pivot"></div>
         </div>
-        <div class="lamp-caption"><i></i> PULL THE CORD TO SWITCH THE LIGHT</div>
+        <div class="upper-arm" id="upperArm"><i class="arm-highlight"></i><i class="elbow-joint"></i></div>
+        <div class="lower-arm" id="lowerArm"><i class="arm-highlight"></i><i class="base-joint"></i></div>
+        <div class="foot"><i></i></div>
+        <button class="pull-switch" id="pullSwitch" type="button" aria-label="Pull the hanging cord to switch the lamp off">
+          <span class="cord"></span><span class="cord-tip"></span>
+        </button>
       </div>
-
-      <section class="auth-card">
-        <div class="card-topline"><span>YOUR SPACE</span><span class="status-dot"></span></div>
-        <div class="intro">
-          <p class="eyebrow">WELCOME BACK</p>
-          <h1 id="formTitle">Sign In</h1>
-          <p class="subtitle" id="formSubtitle">Enter your details to continue your journey.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Account access">
-          <button class="tab active" id="signInTab" role="tab" aria-selected="true" type="button">Sign In</button>
-          <button class="tab" id="signUpTab" role="tab" aria-selected="false" type="button">Sign Up</button>
-          <span class="tab-line" id="tabLine"></span>
-        </div>
-        <form id="authForm">
-          <label class="field-label" for="email">Username or Email</label>
-          <div class="field"><span class="field-icon">✧</span><input id="email" name="email" type="text" placeholder="Enter username or email" autocomplete="username" required></div>
-
-          <label class="field-label password-label" for="password">Password <button class="forgot" id="forgotBtn" type="button">Forgot?</button></label>
-          <div class="field"><span class="field-icon">⌑</span><input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required><button class="show-password" id="showPassword" type="button" aria-label="Show password">◉</button></div>
-
-          <div class="field-label confirm-label" id="confirmLabel">Confirm Password</div>
-          <div class="field confirm-field" id="confirmField"><span class="field-icon">⌑</span><input id="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password"></div>
-
-          <label class="remember"><input type="checkbox" id="remember" checked><span class="checkmark"></span><span>Remember me</span></label>
-          <button class="submit-button" type="submit"><span id="submitText">Sign In</span><span class="button-arrow">↗</span></button>
-          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-        </form>
-        <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
-        <div class="socials" aria-label="Other sign in options">
-          <button type="button" aria-label="Continue with Google" title="Google">G</button>
-          <button type="button" aria-label="Continue with GitHub" title="GitHub">⌘</button>
-          <button type="button" aria-label="Continue with Apple" title="Apple">●</button>
-        </div>
-        <p class="secure-note"><span>✦</span> YOUR SPACE. YOUR MOMENT.</p>
-      </section>
+      <div class="lamp-instruction" id="lampInstruction"><span class="instruction-dot"></span><span> PULL THE CORD TO TURN <b>OFF</b></span><span class="instruction-key">↧</span></div>
+      <div class="lamp-status"><span class="status-led"></span><span id="lampStatus">LIGHT IS ON</span></div>
+    </div>
+    <section class="auth-panel" aria-label="Account access">
+      <div class="panel-top"><span>YOUR SPACE</span><span class="panel-spark">✦</span></div>
+      <div class="heading"><p class="overline" id="overline">A PLACE TO RETURN TO</p><h1 id="heading">Welcome back.</h1><p class="description" id="description">Sign in to pick up right where you left off.</p></div>
+      <div class="tabs" role="tablist" aria-label="Choose sign in or sign up"><button class="tab selected" id="loginTab" type="button" role="tab" aria-selected="true">Sign In</button><button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Sign Up</button><span class="tab-indicator" id="tabIndicator"></span></div>
+      <form id="accountForm" novalidate>
+        <label class="field-label" for="identity">Username or Email</label>
+        <div class="input-wrap"><span class="input-symbol">✧</span><input id="identity" name="identity" type="text" placeholder="Enter your username or email" autocomplete="username" required></div>
+        <label class="field-label password-label" for="password">Password <button class="forgot" id="forgot" type="button">Forgot?</button></label>
+        <div class="input-wrap"><span class="input-symbol">⌑</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="reveal" id="reveal" type="button" aria-label="Show password">◉</button></div>
+        <div class="confirm-group" id="confirmGroup"><label class="field-label" for="confirmPassword">Confirm Password</label><div class="input-wrap"><span class="input-symbol">⌑</span><input id="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password"></div></div>
+        <label class="remember"><input type="checkbox" checked><span class="fake-check"></span><span>Remember me</span></label>
+        <button class="primary" type="submit"><span id="submitLabel">Sign In</span><span class="arrow">↗</span></button>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </form>
+      <div class="or"><span></span><small>OR CONTINUE WITH</small><span></span></div>
+      <div class="providers"><button type="button" aria-label="Google">G</button><button type="button" aria-label="GitHub">⌘</button><button type="button" aria-label="Apple">●</button></div>
+      <div class="panel-foot"><span>✧</span> YOUR SPACE. YOUR MOMENT.</div>
     </section>
-    <footer><span>© 2026 YOUR SPACE</span><span>MADE FOR QUIET MOMENTS</span></footer>
-  </main>
-</body>
-</html>
+  </section>
+  <footer class="footer"><span>© 2026 YOUR SPACE</span><span>MADE FOR QUIET MOMENTS</span></footer>
+</main>
+</body></html>
