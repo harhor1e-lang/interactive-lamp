@@ -248,7 +248,7 @@ if(side&&svg){
  function link(p1,p2,r,mat){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),d=b.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),32),mat);m.position.copy(a.add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;group.add(m);return m}
  function ball(p,r,mat){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mat);m.position.set(...p);m.castShadow=true;group.add(m);return m}
  // Weighted circular base with machined brass trim
- const base=cyl([0,-1.39,0],.12,.57,.57,black);base.position.y=-1.43;
+ const baseBody=new THREE.Mesh(new THREE.CylinderGeometry(.57,.57,.12,64),black);baseBody.position.y=-1.43;baseBody.castShadow=true;baseBody.receiveShadow=true;group.add(baseBody);
  const baseTop=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.025,64),gold);baseTop.position.y=-1.355;group.add(baseTop);
  const foot=new THREE.Mesh(new THREE.CylinderGeometry(.47,.52,.055,64),rubber);foot.position.y=-1.52;group.add(foot);
  // articulated double support arms and pivot caps
