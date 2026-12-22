@@ -30,3 +30,8 @@
 .cord-group.is-grabbed{cursor:grabbing}
 .lamp-state,.pull-hint{z-index:7}
 @media(max-width:680px){.lamp-scene{height:295px}.lamp-scene .lamp-product{width:310px;height:300px}.lamp-scene .beam{top:48%;height:38%;left:30%;width:45%}.cord-group{top:40%;width:74px;height:155px}.cord-line{height:102px}.cord-handle{top:97px;height:29px;width:12px;left:calc(50% - 6px)}#pullTarget,#cordTouch{width:74px;height:65px;top:82px}#cordTouch{top:95px;height:50px}}
+
+/* Seamless warm studio surface behind the authentic product photo */
+.lamp-scene .lamp-product{background:linear-gradient(145deg,#d9d3c5,#aaa18d);border-radius:5px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.24)}
+.lamp-scene .lamp-photo{mix-blend-mode:multiply}
+@media(max-width:680px){.lamp-scene .lamp-product{border-radius:4px}}
